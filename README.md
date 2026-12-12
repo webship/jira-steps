@@ -535,6 +535,10 @@ The suite leaves the site as it found it and can be run again straight away.
 
 The Jira logo in this README comes from Simple Icons 16.37.0 (CC0-1.0), filled with the colour the set lists for the brand. The Jira name and logo are trademarks of Atlassian; this pack is not affiliated with or endorsed by Atlassian.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
