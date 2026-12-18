@@ -48,7 +48,7 @@ Feature: The REST resources behind the screens
 
   Scenario: An ordinary account is refused an administrator resource
     Given I am signed in as "developer"
-    When I send a REST "GET" request to "/rest/api/2/user?username=sam"
+    When I send a REST "GET" request to "/rest/api/2/user?username=reporter"
     Then the REST response status code should be 200
     When I send a REST "GET" request to "/rest/api/2/application-properties"
     Then the REST response status code should be 403

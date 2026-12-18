@@ -92,8 +92,8 @@ module.exports = {
       // The accounts of the test site; keep the passwords of a real site in the environment.
       users: {
         admin: { username: 'admin', password: process.env.JIRA_ADMIN_PASSWORD || 'Admin123456789!', name: 'Site Administrator' },
-        developer: { username: 'alex', password: process.env.JIRA_DEVELOPER_PASSWORD || 'Alex123456789!', name: 'Developer Test' },
-        reporter: { username: 'sam', password: process.env.JIRA_REPORTER_PASSWORD || 'Sam123456789!', name: 'Reporter Test' },
+        developer: { username: 'developer', password: process.env.JIRA_DEVELOPER_PASSWORD || 'Alex123456789!', name: 'Developer Test' },
+        reporter: { username: 'reporter', password: process.env.JIRA_REPORTER_PASSWORD || 'Sam123456789!', name: 'Reporter Test' },
       },
     },
   },
@@ -215,7 +215,7 @@ Then add its steps to `cucumber.js`, after those of webship-js, as in [From noth
    worldParameters: {
      launchUrl: process.env.LAUNCH_URL || 'https://your-site.example',
      users: {
-       developer: { username: 'alex', password: process.env.JIRA_DEVELOPER_PASSWORD },
+       developer: { username: 'developer', password: process.env.JIRA_DEVELOPER_PASSWORD },
      },
    },
    ```
