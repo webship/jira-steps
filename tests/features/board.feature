@@ -8,7 +8,7 @@ Feature: The board
 
   @critical
   Scenario: The columns and the cards of the Kanban board
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the board of the "KAN" project
     Then the board columns should be "Backlog, Selected for Development, In Progress, Done"
     And the board should have the "In Progress" column
@@ -23,7 +23,7 @@ Feature: The board
   Scenario: Move a card across the board
     Given I am signed in as "admin"
     And the issue "Suite: card on the move" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Task" issue in the "Kanban Sample" project with the summary "Suite: card on the move"
     And I am on the board of the "KAN" project
     Then the card "Suite: card on the move" should be in the "Backlog" column
@@ -42,7 +42,7 @@ Feature: The board
   Scenario: A transition of the issue moves its card
     Given I am signed in as "admin"
     And the issue "Suite: card moved by its issue" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Task" issue in the "Kanban Sample" project with the summary "Suite: card moved by its issue"
     And I open the issue I created
     And I move the issue to "Selected for Development"
@@ -52,7 +52,7 @@ Feature: The board
     And the issue "Suite: card moved by its issue" is removed
 
   Scenario: The Scrum board between sprints
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the board of the "SCRUM" project
     Then the board should have no active sprint
     And I should see "There are no active sprints"

@@ -209,7 +209,7 @@ Then(/^(I |we )*should( not)* see that the issue cannot be viewed$/, async funct
  *
  * Example #1: Then the issue status should be "To Do"
  * Example #2: Then the issue summary should be "Write the release notes"
- * Example #3: Then the issue assignee should be "Alex Tester"
+ * Example #3: Then the issue assignee should be "Developer Test"
  * Example #4: And the issue type should not be "Bug"
  * Example #5: And the issue resolution should be "Unresolved"
  *
@@ -233,7 +233,7 @@ Then(/^the issue (key|summary|project|type|status|priority|resolution|assignee|r
  * Example #2: Then the issue key should contain "SCRUM-"
  * Example #3: Then the issue summary should contain "release notes"
  * Example #4: And the issue description should not contain "secret"
- * Example #5: And the issue assignee should contain "Alex"
+ * Example #5: And the issue assignee should contain "Developer"
  *
  */
 Then(/^the issue (key|summary|project|type|status|priority|resolution|assignee|reporter|labels|description) should( not)* contain "([^"]*)"$/, async function (field, notCase, expected) {
@@ -465,11 +465,11 @@ Then(/^(I |we )*should( not)* see the comment "([^"]*)" on the issue$/, async fu
  * Assert the comment with the given text was written by the person with the
  * given display name.
  *
- * Example #1: Then the comment "Checked on the staging site." should be by "Alex Tester"
- * Example #2: Then the comment "Needs a second look" should be by "Sam Reporter"
+ * Example #1: Then the comment "Checked on the staging site." should be by "Developer Test"
+ * Example #2: Then the comment "Needs a second look" should be by "Reporter Test"
  * Example #3: And the comment "Thanks!" should be by "Site Administrator"
- * Example #4: Then the comment "Checked on the staging site." should not be by "Sam Reporter"
- * Example #5: And the comment "Done in the last release" should not be by "Alex Tester"
+ * Example #4: Then the comment "Checked on the staging site." should not be by "Reporter Test"
+ * Example #5: And the comment "Done in the last release" should not be by "Developer Test"
  *
  */
 Then(/^the comment "([^"]*)" should( not)* be by "([^"]*)"$/, async function (text, notCase, author) {
@@ -517,11 +517,11 @@ When(/^(I |we )*delete the comment "([^"]*)" from the issue$/, async function (p
  * Assign the issue on the page to a person through the Assign dialog: the
  * person is typed (display name or username) and picked from the suggestions.
  *
- * Example #1: When I assign the issue to "Sam Reporter"
- * Example #2: When I assign the issue to "Alex Tester"
- * Example #3: When we assign the issue to "sam"
+ * Example #1: When I assign the issue to "Reporter Test"
+ * Example #2: When I assign the issue to "Developer Test"
+ * Example #3: When we assign the issue to "reporter"
  * Example #4: And I assign the issue to "Site Administrator"
- * Example #5: And we assign the issue to "alex"
+ * Example #5: And we assign the issue to "developer"
  *
  */
 When(/^(I |we )*assign the issue to "([^"]*)"$/, async function (pronounCase, person) {

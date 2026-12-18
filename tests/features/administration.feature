@@ -30,7 +30,7 @@ Feature: Project settings and administration
     Then I should see the settings of the "Scrum Sample" project
 
   Scenario: An ordinary account is refused the settings of a project
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the "summary" settings of the "SCRUM" project
     Then I should be refused the project settings
     And I should see "You cannot edit the configuration of this project."
@@ -39,8 +39,8 @@ Feature: Project settings and administration
     Given I am signed in as "admin"
     And I am on the "user management" screen
     Then I should be in the administration area
-    And I should see the account "alex" in the user list
-    And I should see the account "sam" in the user list
+    And I should see the account "developer" in the user list
+    And I should see the account "reporter" in the user list
     And I should not see the account "nobody-with-this-name" in the user list
 
   Scenario: The system settings

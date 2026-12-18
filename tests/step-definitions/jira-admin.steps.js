@@ -347,8 +347,8 @@ Then(/^(I |we )*should be refused the (project settings|settings of the project)
  * first, so the account is found whatever the size of the list. The suite
  * only reads this list: accounts are never created or deleted by a step.
  *
- * Example #1: Then I should see the account "alex" in the user list
- * Example #2: Then I should see the account "sam" in the user list
+ * Example #1: Then I should see the account "developer" in the user list
+ * Example #2: Then I should see the account "reporter" in the user list
  * Example #3: Then I should not see the account "nobody" in the user list
  * Example #4: And we should see the account "admin" in the user list
  * Example #5: And I should not see the account "nobody" in the user list

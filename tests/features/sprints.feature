@@ -9,7 +9,7 @@ Feature: The backlog and a sprint
 
   @critical
   Scenario: The backlog lists the open issues of the project
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the backlog of the "SCRUM" project
     Then the issue "SCRUM-1" should be in the backlog
     And the issue "Fix the login redirect" should be in the backlog
@@ -18,7 +18,7 @@ Feature: The backlog and a sprint
     And I should not see the sprint "Suite Sprint" in the backlog
 
   Scenario: Create a sprint and delete it
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And the sprint "Suite Planning Sprint" is removed from the "SCRUM" project
     And I am on the backlog of the "SCRUM" project
     When I create the sprint "Suite Planning Sprint"
@@ -32,7 +32,7 @@ Feature: The backlog and a sprint
   Scenario: Plan, start and complete a sprint
     Given I am signed in as "admin"
     And the issue "Suite: sprint work" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     And the sprint "Suite Sprint" is removed from the "SCRUM" project
     When I create a "Story" issue in the "Scrum Sample" project with the summary "Suite: sprint work"
     And I am on the backlog of the "SCRUM" project

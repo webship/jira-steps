@@ -7,7 +7,7 @@ Feature: Dashboards
 
   @critical
   Scenario: The system dashboard shows its gadgets
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     When I open the dashboard "System Dashboard"
     Then the dashboard title should be "System Dashboard"
     And I should see the "Introduction" gadget
@@ -19,7 +19,7 @@ Feature: Dashboards
     And the "Assigned to Me" gadget should not contain "Write the release notes"
 
   Scenario: Create a dashboard, open it and delete it
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And the dashboard "Suite dashboard" is removed
     When I create the dashboard "Suite dashboard"
     Then I should see the dashboard "Suite dashboard" in my dashboards
@@ -32,7 +32,7 @@ Feature: Dashboards
     And I should see "You own no dashboards."
 
   Scenario: The Dashboards menu leads to the dashboards of the account
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the "system dashboard" screen
     When I choose "Manage Dashboards" from the "Dashboards" menu of the top navigation
     Then I should see "Favorite Dashboards"
