@@ -535,7 +535,7 @@ async function pickSuggestion(world, input, value, fieldName) {
     }, (settled) => settled, 3000);
     await option.click().catch(() => {});
     await page.locator('.ajs-layer.active').first().waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
-    // The field shows what was picked ("Scrum Sample (SCRUM)", "Sam Reporter"): check it is the value asked for.
+    // The field shows what was picked ("Scrum Sample (SCRUM)", "Reporter Test"): check it is the value asked for.
     const picked = await waitForValue(() => input.inputValue({ timeout: 1500 }), (text) => wanted.test(text) || new RegExp(escapeRegExp(text), 'i').test(offered.find((entry) => wanted.test(entry)) || '\u0000'), 2000);
     if (picked.ok && picked.value !== '') return;
   }

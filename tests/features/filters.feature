@@ -8,7 +8,7 @@ Feature: Filters
 
   @critical
   Scenario: Save a search as a filter, open it and delete it
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And the filter "Suite: Kanban work" is removed
     When I search for issues with the query "project = KAN ORDER BY key ASC"
     And I save the search as the filter "Suite: Kanban work"
@@ -22,7 +22,7 @@ Feature: Filters
     Then I should not see the filter "Suite: Kanban work" in my filters
 
   Scenario: A new filter shows in the Issues menu
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And the filter "Suite: my bugs" is removed
     When I search for issues with the query "type = Bug"
     And I save the search as the filter "Suite: my bugs"
@@ -41,7 +41,7 @@ Feature: Filters
     And I should see the filter "Sample open issues" in my filters
 
   Scenario: A search that is not saved is no filter
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the issue search for "project = SCRUM"
     Then the search should not be the filter "Sample open issues"
     And I should not see the filter "Sample open issues" in my filters

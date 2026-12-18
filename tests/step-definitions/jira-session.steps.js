@@ -57,10 +57,10 @@ const {
  * put back, so switching accounts inside a scenario is quick. The help tips
  * and flags that cover the page after signing in are closed.
  *
- * Example #1: Given I am signed in as "alex"
+ * Example #1: Given I am signed in as "developer"
  * Example #2: Given I am signed in as "admin"
- * Example #3: Given we are signed in as "sam"
- * Example #4: And I am signed in as "alex"
+ * Example #3: Given we are signed in as "reporter"
+ * Example #4: And I am signed in as "developer"
  * Example #5: Given I am signed in with the "admin" account
  *
  */
@@ -73,11 +73,11 @@ Given(/^(I am|we are) signed in (as|with the) "([^"]*)"( account)?$/, async func
  * registry, without the checks of "I am signed in as": the step to use when
  * the scenario is about the sign-in itself.
  *
- * Example #1: When I sign in with the "alex" account
+ * Example #1: When I sign in with the "developer" account
  * Example #2: When I sign in with the "admin" account
- * Example #3: When we sign in with the "sam" account
- * Example #4: And I sign in with the "alex" account
- * Example #5: When sign in with the "sam" account
+ * Example #3: When we sign in with the "reporter" account
+ * Example #4: And I sign in with the "developer" account
+ * Example #5: When sign in with the "reporter" account
  *
  */
 When(/^(I |we )*sign in with the "([^"]*)" account$/, async function (pronounCase, handle) {
@@ -93,11 +93,11 @@ When(/^(I |we )*sign in with the "([^"]*)" account$/, async function (pronounCas
  * what should happen (signed in, or a sign-in error). For the accounts of the
  * registry use "I am signed in as".
  *
- * Example #1: When I sign in as "alex" with the password "not-the-right-password"
+ * Example #1: When I sign in as "developer" with the password "not-the-right-password"
  * Example #2: When I sign in as "nobody" with the password "whatever"
- * Example #3: When we sign in as "sam" with the password "wrong"
+ * Example #3: When we sign in as "reporter" with the password "wrong"
  * Example #4: And I sign in as "admin" with the password "wrong-password"
- * Example #5: When I sign in as "alex" with the password ""
+ * Example #5: When I sign in as "developer" with the password ""
  *
  */
 When(/^(I |we )*sign in as "([^"]*)" with the password "([^"]*)"$/, async function (pronounCase, username, password) {
@@ -194,10 +194,10 @@ Then(/^(I |we )*should( not)* be signed in$/, async function (pronounCase, notCa
  * Assert the session belongs to an account: the argument is a handle of the
  * users registry, or a username as the site knows it.
  *
- * Example #1: Then I should be signed in as "alex"
+ * Example #1: Then I should be signed in as "developer"
  * Example #2: Then I should be signed in as "admin"
- * Example #3: Then we should be signed in as "sam"
- * Example #4: And I should be signed in as "alex"
+ * Example #3: Then we should be signed in as "reporter"
+ * Example #4: And I should be signed in as "developer"
  * Example #5: Then I should not be signed in as "admin"
  *
  */
@@ -745,7 +745,7 @@ When(/^(I |we )*(cancel the dialog|close the dialog without saving)$/, async fun
  *
  * Example #1: When I pick "Scrum Sample" in the "Project" field
  * Example #2: When I pick "Bug" in the "Issue Type" field
- * Example #3: When we pick "Sam Reporter" in the "Assignee" field
+ * Example #3: When we pick "Reporter Test" in the "Assignee" field
  * Example #4: And I pick "High" in the "Priority" field
  * Example #5: When I pick "Kanban Sample" in the "Project" field
  *

@@ -22,7 +22,7 @@
 # `renew` instead of waiting.
 #
 # What the build leaves on the site (the suite relies on it and never changes it):
-#   accounts   admin (administrator), alex and sam (ordinary users)
+#   accounts   admin (administrator), developer and reporter (ordinary users)
 #   projects   SCRUM "Scrum Sample" (Scrum software development, with a board and
 #              a backlog, no sprint) and KAN "Kanban Sample" (Kanban, with a board)
 #   issues     four named issues in SCRUM and three in KAN, and a filter shared with
@@ -42,10 +42,10 @@ LICENSE_HEADING='10 user Jira Software Data Center license, expires in 3 hours'
 
 ADMIN_USER="${JIRA_ADMIN_USER:-admin}"
 ADMIN_PASSWORD="${JIRA_ADMIN_PASSWORD:-Admin123456789!}"
-ALEX_USER="${JIRA_ALEX_USER:-alex}"
-ALEX_PASSWORD="${JIRA_ALEX_PASSWORD:-Alex123456789!}"
-SAM_USER="${JIRA_SAM_USER:-sam}"
-SAM_PASSWORD="${JIRA_SAM_PASSWORD:-Sam123456789!}"
+DEVELOPER_USER="${JIRA_DEVELOPER_USER:-developer}"
+DEVELOPER_PASSWORD="${JIRA_DEVELOPER_PASSWORD:-Alex123456789!}"
+REPORTER_USER="${JIRA_REPORTER_USER:-reporter}"
+REPORTER_PASSWORD="${JIRA_REPORTER_PASSWORD:-Sam123456789!}"
 
 COOKIES="$(mktemp)"
 trap 'rm -f "$COOKIES"' EXIT
@@ -307,8 +307,8 @@ print(json.dumps({"fields": fields}))' "$1" "$2" "$3" "${4:-}")" | json "'issue'
 }
 
 say "Accounts (created here, never by a suite)"
-add_user "$ALEX_USER" "$ALEX_PASSWORD" "Alex Tester"
-add_user "$SAM_USER" "$SAM_PASSWORD" "Sam Reporter"
+add_user "$DEVELOPER_USER" "$DEVELOPER_PASSWORD" "Developer Test"
+add_user "$REPORTER_USER" "$REPORTER_PASSWORD" "Reporter Test"
 
 say "Sample projects"
 add_project SCRUM "Scrum Sample" "com.pyxis.greenhopper.jira:gh-scrum-template"
@@ -316,11 +316,11 @@ add_project KAN "Kanban Sample" "com.pyxis.greenhopper.jira:gh-kanban-template"
 
 say "Sample issues"
 add_issue SCRUM Story "Set up the build pipeline"
-add_issue SCRUM Bug "Fix the login redirect" "$ALEX_USER"
+add_issue SCRUM Bug "Fix the login redirect" "$DEVELOPER_USER"
 add_issue SCRUM Task "Write the release notes"
-add_issue SCRUM Story "Add the search page" "$SAM_USER"
+add_issue SCRUM Story "Add the search page" "$REPORTER_USER"
 add_issue KAN Task "Review the style guide"
-add_issue KAN Task "Update the contact page" "$ALEX_USER"
+add_issue KAN Task "Update the contact page" "$DEVELOPER_USER"
 add_issue KAN Bug "Broken link in the footer"
 
 say "A shared filter"
@@ -335,4 +335,4 @@ fi
 say "Done"
 api GET /rest/api/2/serverInfo | json "'Jira Software', d['version'], 'at', d['baseUrl']"
 api GET "$LICENCE_RESOURCE" | json "'licence:', d.get('organizationName'), '| users:', d.get('maximumNumberOfUsers'), '| expires:', __import__('datetime').datetime.fromtimestamp(d['expiryDate'] / 1000).strftime('%Y-%m-%d %H:%M')"
-echo "Accounts: $ADMIN_USER, $ALEX_USER, $SAM_USER. Renew the licence window with: $0 renew"
+echo "Accounts: $ADMIN_USER, $DEVELOPER_USER, $REPORTER_USER. Renew the licence window with: $0 renew"

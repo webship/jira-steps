@@ -2,6 +2,10 @@
 
 # jira-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/jira-steps) · [GitHub](https://github.com/webship/jira-steps) · [Issues](https://github.com/webship/jira-steps/issues) · [Releases](https://github.com/webship/jira-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/jira-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Jira Software Data Center sites with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -88,8 +92,8 @@ module.exports = {
       // The accounts of the test site; keep the passwords of a real site in the environment.
       users: {
         admin: { username: 'admin', password: process.env.JIRA_ADMIN_PASSWORD || 'Admin123456789!', name: 'Site Administrator' },
-        alex: { username: 'alex', password: process.env.JIRA_ALEX_PASSWORD || 'Alex123456789!', name: 'Alex Tester' },
-        sam: { username: 'sam', password: process.env.JIRA_SAM_PASSWORD || 'Sam123456789!', name: 'Sam Reporter' },
+        developer: { username: 'alex', password: process.env.JIRA_DEVELOPER_PASSWORD || 'Alex123456789!', name: 'Developer Test' },
+        reporter: { username: 'sam', password: process.env.JIRA_REPORTER_PASSWORD || 'Sam123456789!', name: 'Reporter Test' },
       },
     },
   },
@@ -101,12 +105,12 @@ module.exports = {
 ```gherkin
 Feature: First run
   Scenario: An account of the users registry signs in
-    Given I am signed in as "alex"
-    Then I should be signed in as "alex"
+    Given I am signed in as "developer"
+    Then I should be signed in as "developer"
     And the application version should start with "11."
 
   Scenario: The issue search finds the seeded issues
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the issue search for "project = SCRUM ORDER BY key ASC"
     Then the search should find 4 issues
     And I should see the issue "SCRUM-1" in the search results
@@ -187,8 +191,10 @@ other apps, schemes or single sign-on.
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/jira-steps
+npm install --save-dev webship-js @webship-js/jira-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
 
 ## Quick start
 
@@ -209,7 +215,7 @@ npm install --save-dev @webship-js/jira-steps
    worldParameters: {
      launchUrl: process.env.LAUNCH_URL || 'https://your-site.example',
      users: {
-       alex: { username: 'alex', password: process.env.JIRA_ALEX_PASSWORD },
+       developer: { username: 'alex', password: process.env.JIRA_DEVELOPER_PASSWORD },
      },
    },
    ```
@@ -221,7 +227,7 @@ npm install --save-dev @webship-js/jira-steps
    Feature: The life of an issue
 
      Scenario: Create an issue and move it
-       Given I am signed in as "alex"
+       Given I am signed in as "developer"
        When I create a "Task" issue in the "Scrum Sample" project with the summary "Check the footer links"
        And I open the issue I created
        Then the issue status should be "To Do"
@@ -244,6 +250,18 @@ over a page, and they take the clicks meant for what is under them. The steps
 of this pack close them when they are in the way. Before a generic webship-js
 click step, close them with `When I close the messages on top of the page`.
 
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Jira (the build makes them with its own tools).
+
+| User | Role in Jira | What they can do |
+| --- | --- | --- |
+| `admin` | jira-administrators | Site administration, projects, schemes |
+| `developer` | jira-software-users; project role Developers | Creates, edits, moves issues, runs sprints |
+| `reporter` | jira-software-users; project role Users | Reports and comments, is an assignee |
+
+Roles as Jira documents them: https://support.atlassian.com/jira/kb/permissions-made-simple-for-jira-server/
+
 ## Test users
 
 A feature never creates or deletes an account. The accounts are configuration:
@@ -261,15 +279,15 @@ site (they are not credentials of any real site):
         "password": "Admin123456789!",
         "name": "Site Administrator"
       },
-      "alex": {
-        "username": "alex",
+      "developer": {
+        "username": "developer",
         "password": "Alex123456789!",
-        "name": "Alex Tester"
+        "name": "Developer Test"
       },
-      "sam": {
-        "username": "sam",
+      "reporter": {
+        "username": "reporter",
         "password": "Sam123456789!",
-        "name": "Sam Reporter"
+        "name": "Reporter Test"
       }
     }
   }
@@ -277,18 +295,18 @@ site (they are not credentials of any real site):
 ```
 
 In `cucumber.js` the usernames and passwords come from the environment
-variables `JIRA_ADMIN_USER`, `JIRA_ADMIN_PASSWORD`, `JIRA_ALEX_USER`,
-`JIRA_ALEX_PASSWORD`, `JIRA_SAM_USER` and `JIRA_SAM_PASSWORD` when they are
+variables `JIRA_ADMIN_USER`, `JIRA_ADMIN_PASSWORD`, `JIRA_DEVELOPER_USER`,
+`JIRA_DEVELOPER_PASSWORD`, `JIRA_REPORTER_USER` and `JIRA_REPORTER_PASSWORD` when they are
 set, so the suite runs against another site without a change to the file. Keep
 the passwords of a real site in environment variables, never in a repository.
 
 | Handle | Username | Password on the test site | What the account is |
 | --- | --- | --- | --- |
 | `admin` | `admin` | `Admin123456789!` | Administrator of the site and of the sample projects; deletes issues. |
-| `alex` | `alex` | `Alex123456789!` | Ordinary account: creates, edits, comments, moves issues, runs sprints. |
-| `sam` | `sam` | `Sam123456789!` | Ordinary account: the second person (assignee, reader). |
+| `developer` | `developer` | `Alex123456789!` | Ordinary account: creates, edits, comments, moves issues, runs sprints. |
+| `reporter` | `reporter` | `Sam123456789!` | Ordinary account: the second person (assignee, reader). |
 
-`Given I am signed in as "alex"` signs in with the entry `alex` and checks the
+`Given I am signed in as "developer"` signs in with the entry `developer` and checks the
 session is that account's. The first time in a run the account goes through the
 sign-in form; after that its session is put back, so switching accounts inside
 a scenario is quick.
@@ -307,14 +325,14 @@ The sign-in steps come first.
 
 | Example | What it does |
 | --- | --- |
-| `Given I am signed in as "alex"` | Sign in with an account of the users registry in cucumber.js (`worldParameters.users`), by its handle, and make sure the session is that account's. |
-| `When I sign in with the "alex" account` | Sign in through the form with the password of an account of the users registry, without the checks of "I am signed in as". |
-| `When I sign in as "alex" with the password "not-the-right-password"` | Fill in the sign-in form with a username and a password as typed in the step, and submit it. |
+| `Given I am signed in as "developer"` | Sign in with an account of the users registry in cucumber.js (`worldParameters.users`), by its handle, and make sure the session is that account's. |
+| `When I sign in with the "developer" account` | Sign in through the form with the password of an account of the users registry, without the checks of "I am signed in as". |
+| `When I sign in as "developer" with the password "not-the-right-password"` | Fill in the sign-in form with a username and a password as typed in the step, and submit it. |
 | `Given I am not signed in` | Make sure nobody is signed in. |
 | `Given I am on the sign-in page` | Open the sign-in page and wait for its form. |
 | `When I sign out` | Sign out through the profile menu of the top navigation. |
 | `Then I should be signed in` | Assert somebody is (or nobody is) signed in. |
-| `Then I should be signed in as "alex"` | Assert the session belongs to an account. |
+| `Then I should be signed in as "developer"` | Assert the session belongs to an account. |
 | `Then I should see the sign-in form` | Assert the sign-in form is (or is not) on the page. |
 | `Then I should see the sign-in error "Incorrect username or password."` | Assert the sign-in form reports an error with the given text, as after a wrong password. |
 | `Then I should be asked to sign in` | Assert the site asks to sign in before it shows the page. |
@@ -358,9 +376,9 @@ The sign-in steps come first.
 | `Then the issue should offer the "In Progress" transition` | Assert the workflow button of the issue offers (or does not offer) a transition. |
 | `When I comment "Checked on the staging site." on the issue` | Add a comment to the issue on the page. |
 | `Then I should see the comment "Checked on the staging site." on the issue` | Assert the issue on the page has (or has not) a comment with the given text. |
-| `Then the comment "Checked on the staging site." should be by "Alex Tester"` | Assert the comment with the given text was written by the person with the given display name. |
+| `Then the comment "Checked on the staging site." should be by "Developer Test"` | Assert the comment with the given text was written by the person with the given display name. |
 | `When I delete the comment "Checked on the staging site." from the issue` | Delete the comment with the given text from the issue on the page, through its "Delete" action and the confirmation dialog. |
-| `When I assign the issue to "Sam Reporter"` | Assign the issue on the page to a person through the Assign dialog. |
+| `When I assign the issue to "Reporter Test"` | Assign the issue on the page to a person through the Assign dialog. |
 | `When I assign the issue to me` | Assign the issue on the page to the signed-in account with the "Assign to me" link of the People section. |
 | `Then the issue should offer the "Delete" operation` | Assert the issue on the page offers (or does not offer) an operation, by its text. |
 | `When I delete the issue` | Delete the issue on the page through More → Delete and the confirmation dialog. |
@@ -428,7 +446,7 @@ The sign-in steps come first.
 | `Given I am on the "summary" settings of the "SCRUM" project` | Open a section of the settings of a project, by the key of the project. |
 | `Then I should see the settings of the "Scrum Sample" project` | Assert the page is the settings of the project with the given name. |
 | `Then I should be refused the project settings` | Assert the application refuses the settings of a project to the signed-in account ("You cannot edit the configuration of this project."). |
-| `Then I should see the account "alex" in the user list` | Assert the list of accounts on the User management page shows (or does not show) an account, by its username. |
+| `Then I should see the account "developer" in the user list` | Assert the list of accounts on the User management page shows (or does not show) an account, by its username. |
 | `Then I should be in the administration area` | Assert the page is (or is not) a page of the administration area. |
 
 Every step has at least five examples in the JSDoc block above its definition;
@@ -445,7 +463,7 @@ reference features run against, with Docker Compose
   `atlassian/jira-software:11.3.13` on Docker Hub (about 1.3 GB), with its own
   PostgreSQL 16 container (`postgres:16-alpine`), at `http://localhost:2990`;
 - the setup wizard driven by the script, no person at the keyboard;
-- the accounts `admin`, `alex` and `sam`;
+- the accounts `admin`, `developer` and `reporter`;
 - a Scrum project `SCRUM` ("Scrum Sample") and a Kanban project `KAN`
   ("Kanban Sample"), each with a few named issues, and the shared filter
   "Sample open issues".

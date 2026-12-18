@@ -74,8 +74,8 @@ module.exports = {
       //   sam     ordinary account: the second person (assignee, permissions)
       users: {
         admin: { username: process.env.JIRA_ADMIN_USER || 'admin', password: process.env.JIRA_ADMIN_PASSWORD || 'Admin123456789!', name: 'Site Administrator' },
-        alex: { username: process.env.JIRA_ALEX_USER || 'alex', password: process.env.JIRA_ALEX_PASSWORD || 'Alex123456789!', name: 'Alex Tester' },
-        sam: { username: process.env.JIRA_SAM_USER || 'sam', password: process.env.JIRA_SAM_PASSWORD || 'Sam123456789!', name: 'Sam Reporter' },
+        developer: { username: process.env.JIRA_DEVELOPER_USER || 'developer', password: process.env.JIRA_DEVELOPER_PASSWORD || 'Alex123456789!', name: 'Developer Test' },
+        reporter: { username: process.env.JIRA_REPORTER_USER || 'reporter', password: process.env.JIRA_REPORTER_PASSWORD || 'Sam123456789!', name: 'Reporter Test' },
       },
       minWaitTime: {
         page: 3000,

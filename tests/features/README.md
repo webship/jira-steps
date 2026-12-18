@@ -1,7 +1,7 @@
 # Features
 
 Reference features for the site that `site/build-jira-site.sh` builds: Jira
-Software Data Center 11.3 with the accounts `admin`, `alex` and `sam`, a Scrum
+Software Data Center 11.3 with the accounts `admin`, `developer` and `reporter`, a Scrum
 project `SCRUM` and a Kanban project `KAN`, each with a few named issues, and
 the shared filter "Sample open issues". Copy a feature into your project and
 replace the project keys, summaries and names with those of your site.

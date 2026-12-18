@@ -11,7 +11,7 @@ Feature: The life of an issue
   Scenario: Create an issue in one step and read it back
     Given I am signed in as "admin"
     And the issue "Suite: check the footer links" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Task" issue in the "Scrum Sample" project with the summary "Suite: check the footer links"
     Then I should see the success message "has been successfully created"
     When I open the issue I created
@@ -21,7 +21,7 @@ Feature: The life of an issue
     And the issue type should be "Task"
     And the issue status should be "To Do"
     And the issue resolution should be "Unresolved"
-    And the issue reporter should be "Alex Tester"
+    And the issue reporter should be "Developer Test"
     Given I am signed in as "admin"
     And the issue "Suite: check the footer links" is removed
     Then the issue "Suite: check the footer links" should not exist
@@ -29,7 +29,7 @@ Feature: The life of an issue
   Scenario: Create an issue through the dialog, field by field
     Given I am signed in as "admin"
     And the issue "Suite: search box loses focus" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     And I am on the "system dashboard" screen
     When I open the create issue dialog
     Then the "Create Issue" dialog should be open
@@ -38,14 +38,14 @@ Feature: The life of an issue
     And I fill in the "Summary" field of the dialog with "Suite: search box loses focus"
     And I fill in the "Description" field of the dialog with "Typing in the search box stops after the first letter."
     And I pick "High" in the "Priority" field
-    And I pick "Sam Reporter" in the "Assignee" field
+    And I pick "Reporter Test" in the "Assignee" field
     And I submit the dialog
     Then I should see the success message "Suite: search box loses focus has been successfully created"
     And the "Create Issue" dialog should not be open
     When I open the issue "Suite: search box loses focus"
     Then the issue type should be "Bug"
     And the issue priority should be "High"
-    And the issue assignee should be "Sam Reporter"
+    And the issue assignee should be "Reporter Test"
     And the issue project should be "Kanban Sample"
     And the issue status should be "Backlog"
     And the issue description should be "Typing in the search box stops after the first letter."
@@ -53,7 +53,7 @@ Feature: The life of an issue
     And the issue "Suite: search box loses focus" is removed
 
   Scenario: The create dialog refuses an issue without a summary
-    Given I am signed in as "alex"
+    Given I am signed in as "developer"
     And I am on the "system dashboard" screen
     When I open the create issue dialog
     And I pick "Scrum Sample" in the "Project" field
@@ -69,7 +69,7 @@ Feature: The life of an issue
     Given I am signed in as "admin"
     And the issue "Suite: export the report" is removed
     And the issue "Suite: export the report as PDF" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Story" issue in the "SCRUM" project with the summary "Suite: export the report"
     And I open the issue I created
     And I change the issue summary to "Suite: export the report as PDF"
@@ -89,7 +89,7 @@ Feature: The life of an issue
   Scenario: Move an issue through the workflow
     Given I am signed in as "admin"
     And the issue "Suite: tidy the release page" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Task" issue in the "Scrum Sample" project with the summary "Suite: tidy the release page"
     And I open the issue I created
     Then the issue status should be "To Do"
@@ -108,13 +108,13 @@ Feature: The life of an issue
   Scenario: Comment on an issue and delete the comment
     Given I am signed in as "admin"
     And the issue "Suite: review the help page" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Task" issue in the "Kanban Sample" project with the summary "Suite: review the help page"
     And I open the issue I created
     And I comment "Checked on the staging site, the page reads well." on the issue
     Then I should see the comment "Checked on the staging site" on the issue
-    And the comment "Checked on the staging site" should be by "Alex Tester"
-    And the comment "Checked on the staging site" should not be by "Sam Reporter"
+    And the comment "Checked on the staging site" should be by "Developer Test"
+    And the comment "Checked on the staging site" should not be by "Reporter Test"
     And I should not see the comment "Never written" on the issue
     When I delete the comment "Checked on the staging site" from the issue
     Then I should not see the comment "Checked on the staging site" on the issue
@@ -124,31 +124,31 @@ Feature: The life of an issue
   Scenario: A second person reads the comment of the first
     Given I am signed in as "admin"
     And the issue "Suite: agree on the colours" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Task" issue in the "Scrum Sample" project with the summary "Suite: agree on the colours"
     And I open the issue I created
     And I comment "Blue for links, please." on the issue
-    Given I am signed in as "sam"
+    Given I am signed in as "reporter"
     When I open the issue "Suite: agree on the colours"
     Then I should see the comment "Blue for links, please." on the issue
-    And the comment "Blue for links, please." should be by "Alex Tester"
+    And the comment "Blue for links, please." should be by "Developer Test"
     Given I am signed in as "admin"
     And the issue "Suite: agree on the colours" is removed
 
   Scenario: Assign an issue to a person and to myself
     Given I am signed in as "admin"
     And the issue "Suite: write the changelog" is removed
-    And I am signed in as "alex"
+    And I am signed in as "developer"
     When I create a "Task" issue in the "Scrum Sample" project with the summary "Suite: write the changelog"
     And I open the issue I created
-    And I assign the issue to "Sam Reporter"
-    Then the issue assignee should be "Sam Reporter"
+    And I assign the issue to "Reporter Test"
+    Then the issue assignee should be "Reporter Test"
     And I should see the success message "has been assigned."
     When I close the messages on top of the page
     Then I should not see the success message "has been assigned."
     When I assign the issue to me
-    Then the issue assignee should be "Alex Tester"
-    And the issue assignee should not be "Sam Reporter"
+    Then the issue assignee should be "Developer Test"
+    And the issue assignee should not be "Reporter Test"
     Given I am signed in as "admin"
     And the issue "Suite: write the changelog" is removed
 
